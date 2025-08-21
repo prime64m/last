@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyberpunk 3D Portfolio Design System - All colors, gradients, fonts, animations defined here
+All colors MUST be HSL for consistent theming
+*/
+
+@layer base {
+  :root {
+    /* Dark cyberpunk theme */
+    --background: 220 25% 6%;
+    --foreground: 0 0% 95%;
+
+    /* Card system with glassmorphism */
+    --card: 220 25% 8%;
+    --card-foreground: 0 0% 90%;
+    --glass: 220 25% 10%;
+    --glass-border: 220 25% 15%;
+
+    /* Popover styling */
+    --popover: 220 25% 8%;
+    --popover-foreground: 0 0% 90%;
+
+    /* Primary neon cyan */
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 25% 6%;
+    --primary-glow: 180 100% 70%;
+
+    /* Secondary neon pink */
+    --secondary: 320 100% 60%;
+    --secondary-foreground: 220 25% 6%;
+    --secondary-glow: 320 100% 80%;
+
+    /* Accent neon orange */
+    --accent: 30 100% 60%;
+    --accent-foreground: 220 25% 6%;
+    --accent-glow: 30 100% 80%;
+
+    /* Muted dark tones */
+    --muted: 220 25% 12%;
+    --muted-foreground: 220 10% 60%;
+
+    /* Destructive neon red */
+    --destructive: 0 100% 60%;
+    --destructive-foreground: 0 0% 95%;
+
+    /* Borders and inputs */
+    --border: 220 25% 15%;
+    --input: 220 25% 10%;
+    --ring: 180 100% 50%;
+
+    /* Border radius */
+    --radius: 1rem;
+
+    /* Gradients for stunning effects */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(220 25% 6%), hsl(220 35% 12%), hsl(220 25% 6%));
+    --gradient-card: linear-gradient(135deg, hsl(220 25% 8% / 0.8), hsl(220 25% 12% / 0.6));
+    
+    /* Shadows with neon glow effects */
+    --shadow-neon-primary: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-neon-secondary: 0 0 20px hsl(var(--secondary) / 0.5), 0 0 40px hsl(var(--secondary) / 0.3);
+    --shadow-neon-accent: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+    --shadow-glass: 0 8px 32px hsl(220 25% 2% / 0.3);
+    
+    /* Animation timings */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Glassmorphism utility classes */
+  .glass {
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.2);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Neon glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-neon-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--shadow-neon-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-neon-accent);
+  }
+
+  /* Text gradient effects */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-secondary {
+    background: var(--gradient-secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--shadow-neon-primary); }
+    50% { box-shadow: var(--shadow-neon-primary), 0 0 60px hsl(var(--primary) / 0.6); }
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+  }
+}
